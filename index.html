@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Premium Landing Page Booster</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Inter as listed in design system fallback stack -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-color-scheme="light" data-theme="default">
+  <!-- Preloader / Loading Sequence -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__logo" aria-label="Loading premium experience">⚡</div>
+      <div class="preloader__bar">
+        <div class="preloader__progress" id="preloaderProgress"></div>
+      </div>
+      <p class="preloader__text">Preparing your premium experience…</p>
+    </div>
+  </div>
+
+  <!-- Particle Background -->
+  <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Page Wrapper -->
+  <div class="app">
+    <header class="site-header">
+      <div class="container header__inner">
+        <a href="#home" class="brand" aria-label="Premium Booster Home">Premium Booster</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#home" class="nav__link">Home</a>
+          <a href="#process" class="nav__link">Process</a>
+          <a href="#results" class="nav__link">Results</a>
+          <a href="#cta" class="nav__link">Get Started</a>
+        </nav>
+        <div class="theme-switcher">
+          <label for="themeSelect" class="sr-only">Theme</label>
+          <select id="themeSelect" class="form-control" aria-label="Theme switcher">
+            <option value="default">Default (Blue)</option>
+            <option value="modern">Modern (Green)</option>
+            <option value="elegant">Elegant (Purple)</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="home" class="section hero">
+        <div class="container hero__grid">
+          <div class="hero__content glass card tilt" tabindex="0">
+            <h1 class="reveal" id="heroTitle">Transform Your Business with Our Professional Solutions</h1>
+            <p class="hero__subtitle reveal" id="heroSubtitle">Proven strategies engineered to deliver a 300% conversion boost without the guesswork.</p>
+
+            <div class="hero__badges">
+              <span class="status status--success">Trusted by 10,000+ companies</span>
+              <span class="status status--info">4.9/5 average rating</span>
+              <span class="status status--warning">Limited Time Offer</span>
+            </div>
+
+            <div class="hero__cta">
+              <button id="primaryCta" class="btn btn--primary btn--lg cta-3d ripple" aria-haspopup="dialog" aria-controls="successModal">Start Your Transformation Today</button>
+              <a href="#process" class="btn btn--secondary btn--lg ripple">See How It Works</a>
+            </div>
+
+            <ul class="trust-list">
+              <li>✨ No Setup Required</li>
+              <li>⚡ Instant Results</li>
+              <li>🔒 100% Secure</li>
+            </ul>
+          </div>
+
+          <div class="hero__stats card glass animate-stagger">
+            <div class="stat-card" aria-live="polite">
+              <div class="stat__number" data-counter data-target="300" data-suffix="%">0%</div>
+              <div class="stat__label">Conversion Boost</div>
+            </div>
+            <div class="stat-card" aria-live="polite">
+              <div class="stat__number" data-counter data-target="10000" data-suffix="+">0</div>
+              <div class="stat__label">Happy Clients</div>
+            </div>
+            <div class="stat-card" aria-live="polite">
+              <div class="stat__number" data-counter data-target="99" data-suffix="%">0%</div>
+              <div class="stat__label">Success Rate</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process Section with Progress Timeline -->
+      <section id="process" class="section process">
+        <div class="container">
+          <div class="section__header">
+            <h2 class="reveal">Our 3-Step Process</h2>
+            <p class="section__subtitle reveal">From discovery to scale — we guide you to measurable success.</p>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline__track"></div>
+            <div class="timeline__progress" id="timelineProgress"></div>
+
+            <div class="process__grid">
+              <article class="process-card card glass tilt" data-step="1">
+                <div class="process-card__header">
+                  <span class="badge">1</span>
+                  <h3>Discover & Analyze</h3>
+                </div>
+                <p>We deep-dive into your business, audience, and market to design a tailored strategy that drives results.</p>
+                <ul class="process-list">
+                  <li>Market Research & Analysis</li>
+                  <li>Competitor Intelligence</li>
+                  <li>Customer Journey Mapping</li>
+                </ul>
+              </article>
+
+              <article class="process-card card glass tilt" data-step="2">
+                <div class="process-card__header">
+                  <span class="badge">2</span>
+                  <h3>Plan & Optimize</h3>
+                </div>
+                <p>We craft a conversion-focused roadmap with KPIs and optimization loops to guarantee performance.</p>
+                <ul class="process-list">
+                  <li>Conversion Strategy Design</li>
+                  <li>Performance Optimization</li>
+                  <li>A/B Testing Framework</li>
+                </ul>
+              </article>
+
+              <article class="process-card card glass tilt" data-step="3">
+                <div class="process-card__header">
+                  <span class="badge">3</span>
+                  <h3>Execute & Scale</h3>
+                </div>
+                <p>We implement, monitor, and continuously improve your solution to maximize ROI and growth.</p>
+                <ul class="process-list">
+                  <li>Full Implementation</li>
+                  <li>Performance Monitoring</li>
+                  <li>Continuous Optimization</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section id="results" class="section results">
+        <div class="container">
+          <div class="section__header">
+            <h2 class="reveal">Real Results Our Clients See</h2>
+            <p class="section__subtitle reveal">Numbers that speak for themselves.</p>
+          </div>
+
+          <div class="results__grid">
+            <div class="result card glass">
+              <div class="result__value" data-counter data-target="250" data-suffix="%">0%</div>
+              <div class="result__label">Average Revenue Growth</div>
+            </div>
+            <div class="result card glass">
+              <div class="result__value" data-counter data-target="85" data-suffix="%">0%</div>
+              <div class="result__label">Conversion Improvement</div>
+            </div>
+            <div class="result card glass">
+              <div class="result__value" data-counter data-target="24" data-suffix="h">0h</div>
+              <div class="result__label">Implementation Time</div>
+            </div>
+            <div class="result card glass">
+              <div class="result__value" data-counter data-target="99" data-suffix="%">0%</div>
+              <div class="result__label">Client Satisfaction</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social Proof Section -->
+      <section class="section social-proof">
+        <div class="container">
+          <div class="card glass">
+            <div class="card__body">
+              <div class="social-proof__header">
+                <h3>You're in good company</h3>
+                <p>Trusted by 10,000+ companies • Rated 4.9/5</p>
+              </div>
+              <ul class="logo-list">
+                <li class="logo-item">TechCorp</li>
+                <li class="logo-item">Innovation Inc</li>
+                <li class="logo-item">Future Systems</li>
+                <li class="logo-item">Growth Labs</li>
+                <li class="logo-item">Success Co</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Urgency + CTA Section -->
+      <section id="cta" class="section cta">
+        <div class="container">
+          <div class="cta__wrap card glass tilt">
+            <div class="cta__content">
+              <h2 class="m-0">Ready to unlock growth?</h2>
+              <p class="cta__subtitle">Limited-time bonus included. Offer ends in
+                <span id="urgencyTimer" class="urgency-timer" aria-live="polite">15:00</span>
+              </p>
+              <div class="cta__features">
+                <span>🚀 Instant Setup</span>
+                <span>💎 Premium Support</span>
+                <span>🛡️ Money-Back Guarantee</span>
+              </div>
+            </div>
+            <div class="cta__actions">
+              <button class="btn btn--primary btn--lg cta-3d ripple" id="ctaButton" aria-haspopup="dialog" aria-controls="successModal">Start Your Transformation Today</button>
+              <a href="#results" class="btn btn--outline btn--lg ripple">See Proof</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__inner">
+        <p>© <span id="year"></span> Premium Booster. All rights reserved.</p>
+        <div class="footer__links">
+          <a href="#process">Process</a>
+          <a href="#results">Results</a>
+          <a href="#cta">Get Started</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Success Modal with Confetti -->
+  <div id="successModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog card glass" role="document">
+      <button class="modal__close btn btn--outline btn--sm ripple" aria-label="Close" data-close-modal>Close</button>
+      <h3 id="modalTitle">You're in! 🎉</h3>
+      <p id="modalDesc">Our team will reach out to kickstart your transformation. Meanwhile, enjoy the celebration!</p>
+      <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
